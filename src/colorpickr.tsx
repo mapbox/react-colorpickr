@@ -7,18 +7,12 @@ import { XYInput } from './components/xy-input';
 import { SliderInput } from './components/slider-input';
 import { NumberInput } from './components/number-input';
 import { EyedropperInput } from './components/eyedropper-input';
+import ColorJS from 'color';
 import colorString from 'color-string';
 import themeable from 'react-themeable';
 import { defaultTheme } from './theme';
 import { autokey } from './autokey';
-import {
-  rgb2hsl,
-  rgb2hex,
-  hsl2rgb,
-  hwb2rgb,
-  getColor,
-  isDark
-} from './colorfunc';
+import { rgb2hsl, rgb2hex, hsl2rgb, getColor, isDark } from './colorfunc';
 
 const tooltipProps = {
   coloring: 'dark',
@@ -213,11 +207,10 @@ class ColorPickr extends React.Component<Props, State> {
             l: value[2],
             a: value[3]
           });
-        case 'hwb':
-          return this.changeRGB({
-            ...hwb2rgb(value[0], value[1], value[2]),
-            a: value[3]
-          });
+        case 'hwb': {
+          const [r, g, b] = ColorJS.hwb(value).rgb().round().array();
+          return this.changeRGB({ r, g, b, a: value[3] });
+        }
         case 'rgb':
           return this.changeRGB({
             r: value[0],
