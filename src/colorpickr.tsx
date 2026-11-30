@@ -7,6 +7,7 @@ import { XYInput } from './components/xy-input';
 import { SliderInput } from './components/slider-input';
 import { NumberInput } from './components/number-input';
 import { EyedropperInput } from './components/eyedropper-input';
+import ColorJS from 'color';
 import colorString from 'color-string';
 import themeable from 'react-themeable';
 import { defaultTheme } from './theme';
@@ -200,13 +201,16 @@ class ColorPickr extends React.Component<Props, State> {
       const { model, value } = result;
       switch (model) {
         case 'hsl':
-        case 'hwb':
           return this.changeHSL({
             h: value[0],
             s: value[1],
             l: value[2],
             a: value[3]
           });
+        case 'hwb': {
+          const [r, g, b] = ColorJS.hwb(value).rgb().round().array();
+          return this.changeRGB({ r, g, b, a: value[3] });
+        }
         case 'rgb':
           return this.changeRGB({
             r: value[0],
